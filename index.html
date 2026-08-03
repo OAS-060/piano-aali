@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071019" />
+    <meta
+      name="description"
+      content="واجهة بيانو تفاعلية للتحكم في بازر وLED متصلين بالأردوينو."
+    />
+    <title>بيانو آلي</title>
+    <link rel="icon" href="assets/aali-logo.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <div class="ambient ambient-one" aria-hidden="true"></div>
+      <div class="ambient ambient-two" aria-hidden="true"></div>
+
+      <section class="piano-console" aria-label="بيانو آلي">
+        <header class="topbar">
+          <div class="brand">
+            <div class="logo-frame">
+              <img src="assets/aali-logo.png" alt="شعار آلي" />
+            </div>
+            <div>
+              <p class="brand-kicker">AALI • ARDUINO PIANO</p>
+              <h1>بيانو آلي</h1>
+            </div>
+          </div>
+
+          <button class="connect-button" id="connect-button" type="button">
+            <span class="power-icon" aria-hidden="true">⌁</span>
+            <span id="connect-label">وصل الأردوينو</span>
+          </button>
+        </header>
+
+        <div class="instrument-panel">
+          <div class="status-strip" aria-live="polite">
+            <div class="status-item">
+              <span class="status-dot" id="status-dot"></span>
+              <div>
+                <small>حالة الجهاز</small>
+                <strong id="status-message">جاهز للاتصال</strong>
+              </div>
+            </div>
+
+            <div class="now-playing">
+              <div class="note-light" id="note-light" aria-hidden="true">
+                <span></span>
+              </div>
+              <div>
+                <small>النغمة الحالية</small>
+                <strong id="active-note">—</strong>
+              </div>
+              <div class="frequency">
+                <strong id="active-frequency">0</strong>
+                <small>Hz</small>
+              </div>
+            </div>
+
+            <div class="range-chip">
+              <small>النطاق</small>
+              <strong>C4 — C6</strong>
+            </div>
+          </div>
+
+          <div class="piano-stage">
+            <aside class="melody-panel" aria-label="معزوفات جاهزة">
+              <div class="melody-heading">
+                <small>تشغيل تلقائي</small>
+                <strong>معزوفات</strong>
+              </div>
+
+              <button class="melody-button" type="button" data-melody="saudi" aria-pressed="false">
+                <span class="melody-icon" aria-hidden="true">🇸🇦</span>
+                <span>
+                  <strong>النشيد الوطني</strong>
+                  <small data-melody-label>تشغيل</small>
+                </span>
+              </button>
+
+              <button class="melody-button" type="button" data-melody="birthday" aria-pressed="false">
+                <span class="melody-icon" aria-hidden="true">♪</span>
+                <span>
+                  <strong>هابي بيرثداي</strong>
+                  <small data-melody-label>تشغيل</small>
+                </span>
+              </button>
+            </aside>
+
+            <div class="piano-scroll" dir="ltr">
+              <div class="keyboard" id="keyboard" role="group" aria-label="مفاتيح البيانو">
+              <div class="white-keys">
+                <button class="piano-key white-key" type="button" data-note="C4" data-frequency="262" data-shortcut="A" aria-label="نغمة C4"><span class="key-shortcut">A</span><span class="key-note">C4</span></button>
+                <button class="piano-key white-key" type="button" data-note="D4" data-frequency="294" data-shortcut="S" aria-label="نغمة D4"><span class="key-shortcut">S</span><span class="key-note">D4</span></button>
+                <button class="piano-key white-key" type="button" data-note="E4" data-frequency="330" data-shortcut="D" aria-label="نغمة E4"><span class="key-shortcut">D</span><span class="key-note">E4</span></button>
+                <button class="piano-key white-key" type="button" data-note="F4" data-frequency="349" data-shortcut="F" aria-label="نغمة F4"><span class="key-shortcut">F</span><span class="key-note">F4</span></button>
+                <button class="piano-key white-key" type="button" data-note="G4" data-frequency="392" data-shortcut="G" aria-label="نغمة G4"><span class="key-shortcut">G</span><span class="key-note">G4</span></button>
+                <button class="piano-key white-key" type="button" data-note="A4" data-frequency="440" data-shortcut="H" aria-label="نغمة A4"><span class="key-shortcut">H</span><span class="key-note">A4</span></button>
+                <button class="piano-key white-key" type="button" data-note="B4" data-frequency="494" data-shortcut="J" aria-label="نغمة B4"><span class="key-shortcut">J</span><span class="key-note">B4</span></button>
+                <button class="piano-key white-key" type="button" data-note="C5" data-frequency="523" data-shortcut="K" aria-label="نغمة C5"><span class="key-shortcut">K</span><span class="key-note">C5</span></button>
+                <button class="piano-key white-key" type="button" data-note="D5" data-frequency="587" data-shortcut="L" aria-label="نغمة D5"><span class="key-shortcut">L</span><span class="key-note">D5</span></button>
+                <button class="piano-key white-key" type="button" data-note="E5" data-frequency="659" data-shortcut=";" aria-label="نغمة E5"><span class="key-shortcut">;</span><span class="key-note">E5</span></button>
+                <button class="piano-key white-key" type="button" data-note="F5" data-frequency="698" data-shortcut="Z" aria-label="نغمة F5"><span class="key-shortcut">Z</span><span class="key-note">F5</span></button>
+                <button class="piano-key white-key" type="button" data-note="G5" data-frequency="784" data-shortcut="X" aria-label="نغمة G5"><span class="key-shortcut">X</span><span class="key-note">G5</span></button>
+                <button class="piano-key white-key" type="button" data-note="A5" data-frequency="880" data-shortcut="C" aria-label="نغمة A5"><span class="key-shortcut">C</span><span class="key-note">A5</span></button>
+                <button class="piano-key white-key" type="button" data-note="B5" data-frequency="988" data-shortcut="V" aria-label="نغمة B5"><span class="key-shortcut">V</span><span class="key-note">B5</span></button>
+                <button class="piano-key white-key" type="button" data-note="C6" data-frequency="1047" data-shortcut="B" aria-label="نغمة C6"><span class="key-shortcut">B</span><span class="key-note">C6</span></button>
+              </div>
+
+              <button class="piano-key black-key" style="left: 6.6667%" type="button" data-note="C♯4" data-frequency="277" data-shortcut="W" aria-label="نغمة C شارب 4"><span class="key-shortcut">W</span><span class="key-note">C♯4</span></button>
+              <button class="piano-key black-key" style="left: 13.3333%" type="button" data-note="D♯4" data-frequency="311" data-shortcut="E" aria-label="نغمة D شارب 4"><span class="key-shortcut">E</span><span class="key-note">D♯4</span></button>
+              <button class="piano-key black-key" style="left: 26.6667%" type="button" data-note="F♯4" data-frequency="370" data-shortcut="T" aria-label="نغمة F شارب 4"><span class="key-shortcut">T</span><span class="key-note">F♯4</span></button>
+              <button class="piano-key black-key" style="left: 33.3333%" type="button" data-note="G♯4" data-frequency="415" data-shortcut="Y" aria-label="نغمة G شارب 4"><span class="key-shortcut">Y</span><span class="key-note">G♯4</span></button>
+              <button class="piano-key black-key" style="left: 40%" type="button" data-note="A♯4" data-frequency="466" data-shortcut="U" aria-label="نغمة A شارب 4"><span class="key-shortcut">U</span><span class="key-note">A♯4</span></button>
+              <button class="piano-key black-key" style="left: 53.3333%" type="button" data-note="C♯5" data-frequency="554" data-shortcut="O" aria-label="نغمة C شارب 5"><span class="key-shortcut">O</span><span class="key-note">C♯5</span></button>
+              <button class="piano-key black-key" style="left: 60%" type="button" data-note="D♯5" data-frequency="622" data-shortcut="P" aria-label="نغمة D شارب 5"><span class="key-shortcut">P</span><span class="key-note">D♯5</span></button>
+              <button class="piano-key black-key" style="left: 73.3333%" type="button" data-note="F♯5" data-frequency="740" data-shortcut="2" aria-label="نغمة F شارب 5"><span class="key-shortcut">2</span><span class="key-note">F♯5</span></button>
+              <button class="piano-key black-key" style="left: 80%" type="button" data-note="G♯5" data-frequency="831" data-shortcut="3" aria-label="نغمة G شارب 5"><span class="key-shortcut">3</span><span class="key-note">G♯5</span></button>
+              <button class="piano-key black-key" style="left: 86.6667%" type="button" data-note="A♯5" data-frequency="932" data-shortcut="4" aria-label="نغمة A شارب 5"><span class="key-shortcut">4</span><span class="key-note">A♯5</span></button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="console-footer">
+            <p><span class="mouse-icon">●</span> اضغط مطولًا على المفتاح للعزف</p>
+            <p>يمكنك استخدام لوحة المفاتيح أيضًا</p>
+            <span>BUZZER D6&nbsp;&nbsp;•&nbsp;&nbsp;LED D7</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
